@@ -23,6 +23,7 @@ const navItems = [
     href: "/landing/digital-assessment",
   },
   { label: "Services", href: "/landing/services" },
+  { label: "Programmes", href: "/landing/programmes" },
   { label: "About", href: "/landing/about" },
   { label: "Blog", href: "/landing/blog" },
   { label: "Needs Analysis Report", href: "/landing/needs-analysis-report" },

@@ -8,8 +8,13 @@ import { Toaster } from "@/components/ui/sonner";
 //DigiPlus Programs
 
 import ProgramModal from "@/components/program-modal";
+import Link from "next/link";
+import { featuredProgramme, getApplyCta, getDeadline, programmePath } from "@/lib/programmes";
 import { useEffect, useState } from "react";
 import { Sparkles, X } from "lucide-react";
+
+const r2mCta = getApplyCta(featuredProgramme);
+const r2mDeadline = getDeadline(featuredProgramme);
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -90,18 +95,27 @@ const [showModal, setShowModal] = useState(false);
                   <Sparkles className="w-5 h-5 text-white flex-shrink-0 animate-pulse" />
                   <div className="flex-1">
                     <p className="font-bold text-sm md:text-base">
-                      Research to Market Program - Limited Spots Available! 🚀
+                      Research to Market (R2M) Programme: applications open! 🚀
+                    </p>
+                    <p className="hidden md:block text-xs text-white/90">
+                      For Master&apos;s, PhD students &amp; academic staff in South-West Nigeria.
+                      {r2mDeadline && ` Deadline: ${r2mDeadline.value}${r2mDeadline.note ? ` (${r2mDeadline.note})` : ""}`}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <a
-                    href="https://forms.gle/csiQtdiiguFzsdVY9"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  className="flex-shrink-0 px-5 py-2 bg-white text-[#ff5c5c] hover:bg-red-50 font-bold rounded-xl transition-all shadow-sm text-sm"
+                  <Link
+                    href={programmePath(featuredProgramme)}
+                    className="hidden sm:block flex-shrink-0 px-3 py-2 text-white hover:bg-white/20 font-semibold rounded-xl transition-colors text-sm"
                   >
-                    Apply Now
+                    Learn more
+                  </Link>
+                  <a
+                    href={r2mCta.href}
+                    {...(r2mCta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="flex-shrink-0 px-5 py-2 bg-white text-[#ff5c5c] hover:bg-red-50 font-bold rounded-xl transition-all shadow-sm text-sm"
+                  >
+                    {r2mCta.label}
                   </a>
                   <button
                     onClick={handleCloseBanner}
