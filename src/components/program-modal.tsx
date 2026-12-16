@@ -22,7 +22,7 @@ import {
   Mail,
 } from 'lucide-react';
 
-// Pop-up for the R2M Programme. Its link, contacts and dates come from @/lib/programmes;
+// Pop-up for the R2M 2.0 Programme. Its link, contacts and dates come from @/lib/programmes;
 // the condensed copy below is specific to this pop-up.
 const r2mCta = getApplyCta(featuredProgramme);
 const { whatsapp, email } = featuredProgramme;
@@ -99,7 +99,7 @@ export default function ProgramModal({ isOpen, onClose }: ProgramModalProps) {
           {/* Key Message */}
           <div className="text-center mb-4 p-3 bg-white/60 backdrop-blur-sm rounded-xl border border-red-100 shadow-sm">
             <p className="text-xs text-slate-700">
-              The <span className="font-semibold">Digiplus Alliance Research to Market (R2M) Programme</span>{' '}
+              The <span className="font-semibold">Digiplus Alliance Research to Market (R2M 2.0) Programme</span>{' '}
               invites postgraduate students and academic staff across{' '}
               <span className="font-semibold text-[#ff5c5c]">South-West Nigeria</span> to turn their
               research into a product, a business or a solution to a real-world problem.

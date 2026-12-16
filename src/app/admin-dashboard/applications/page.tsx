@@ -11,6 +11,16 @@ import { toast } from "sonner";
 import ApplicationsList from "./widgets/applications-list";
 import { useSearchParams } from "next/navigation";
 
+/** Flattens an application answer (text, multi-select list or key/value group) into one CSV cell. */
+function answerToText(answer: string | string[] | Record<string, string> | null | undefined): string {
+  if (answer == null) return "";
+  if (typeof answer === "string") return answer;
+  if (Array.isArray(answer)) return answer.join(", ");
+  return Object.entries(answer)
+    .map(([key, value]) => `${key}: ${value}`)
+    .join("; ");
+}
+
 export default function ApplicationsPage() {
   const searchParams = useSearchParams();
   const viewParam = searchParams.get("view");
@@ -58,7 +68,7 @@ export default function ApplicationsPage() {
       // Add each response as a separate column
       if (app.responses && app.responses.length > 0) {
         app.responses.forEach((response) => {
-          baseData[response.data_key || response.question] = response.answer;
+          baseData[response.data_key || response.question] = answerToText(response.answer);
         });
       }
 

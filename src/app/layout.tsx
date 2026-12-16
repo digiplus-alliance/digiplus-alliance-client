@@ -95,7 +95,7 @@ const [showModal, setShowModal] = useState(false);
                   <Sparkles className="w-5 h-5 text-white flex-shrink-0 animate-pulse" />
                   <div className="flex-1">
                     <p className="font-bold text-sm md:text-base">
-                      Research to Market (R2M) Programme: applications open! 🚀
+                      Research to Market (R2M 2.0) Programme: applications open! 🚀
                     </p>
                     <p className="hidden md:block text-xs text-white/90">
                       For Master&apos;s, PhD students &amp; academic staff in South-West Nigeria.
