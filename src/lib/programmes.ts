@@ -1,7 +1,7 @@
 // Single source of truth for DigiPlus programmes. The programmes pages
 // (/landing/programmes), the site-wide banner and the R2M modal all read from here.
 // To add a programme, append an entry to `programmes`: its page is generated from it.
-// Flyers live in /public/images/programmes/<slug>.jpeg.
+// Flyers live in /public/images/programmes/<slug>.jpeg. Programmes stay open until you set `closed: true`.
 
 export interface ProgrammeDate {
   label: string;
@@ -40,10 +40,10 @@ export interface Programme {
   /** Button text. Defaults to "Apply Now". */
   applyLabel?: string;
   /**
-   * Last day applications or registration are open (YYYY-MM-DD, Lagos time).
-   * After this day the programme is shown as closed and the Apply button is disabled.
+   * Set to true to close the programme by hand: it is tagged "Closed" and the Apply
+   * button is disabled. Dates in `dates` never close a programme on their own.
    */
-  closesOn: string;
+  closed?: boolean;
   whatsapp?: string;
   email?: string;
 }
@@ -83,7 +83,6 @@ export const programmes: Programme[] = [
     closingLine: "Grow your business with the phone in your hand. Register now!",
     applyUrl: "https://forms.gle/9Ta2bPfXZCAUGXKS6",
     applyLabel: "Register Now",
-    closesOn: "2026-12-10",
     whatsapp: WHATSAPP,
   },
   {
@@ -110,7 +109,6 @@ export const programmes: Programme[] = [
     ],
     closingLine: "30 slots. Top 20 showcase. Apply by 10 December!",
     applyUrl: "https://forms.gle/jPtjSEsrsQbuh9i38",
-    closesOn: "2026-12-10",
     whatsapp: WHATSAPP,
   },
   {
@@ -150,18 +148,51 @@ export const programmes: Programme[] = [
     closingLine: "Come, explore, test and discover the right digital tools for your business.",
     applyUrl: "https://forms.gle/fdpQyeyRMAY5qQhD6",
     applyLabel: "Register Free",
-    closesOn: "2026-12-29",
+    whatsapp: WHATSAPP,
+  },
+  {
+    slug: "msme-grow-fest",
+    name: "8thGear MSME Grow Fest 2026",
+    shortName: "Grow Fest",
+    badge: "Free programme",
+    tagline: "Your business, bigger in 2027!",
+    summary: [
+      "Small business, big 2027: growing with digital tools.",
+      "Join the 8thGear MSME Grow Fest 2026, a FREE 3-day programme for micro, small and medium businesses in Lagos.",
+    ],
+    flyer: { src: "/images/programmes/msme-grow-fest.jpeg", width: 1612, height: 2317 },
+    benefits: [
+      "Set up your own online store.",
+      "Get paid easily with a payment gateway.",
+      "Sell more on Instagram, Facebook and TikTok.",
+      "Exclusive discounts on business tools.",
+      "₦250,000 in cash prizes to be won.",
+      "Certificate, refreshments, music and networking at our year-end Grow Fest.",
+    ],
+    eligibilityTitle: "Who Should Attend?",
+    eligibility: ["Micro, small and medium businesses (MSMEs) in Lagos."],
+    eligibilityNote: "Spaces are limited. Dress code: Wear Your Trade!",
+    datesTitle: "Programme Schedule",
+    dates: [
+      { label: "Day 1", value: "Monday 28 December 2026", note: "Virtual" },
+      { label: "Day 2", value: "Tuesday 29 December 2026", note: "Practical, Lagos" },
+      { label: "Day 3", value: "Wednesday 30 December 2026", note: "Graduation & Grow Fest, Lagos" },
+      { label: "Dress code", value: "Wear Your Trade!" },
+    ],
+    closingLine: "Spaces are limited. Register now!",
+    applyUrl: "https://forms.gle/kbYwcX5CUutCNUoN7",
+    applyLabel: "Register Now",
     whatsapp: WHATSAPP,
   },
   {
     slug: "research-to-market",
-    name: "Research to Market (R2M) Programme",
-    shortName: "R2M",
+    name: "Research to Market (R2M 2.0) Programme",
+    shortName: "R2M 2.0",
     badge: "Incubation",
     tagline: "Got research that can change how businesses work? Take it to market!",
     summary: [
       "Your research could be more than an academic achievement. It could become a product, a business or a solution that addresses a real-world problem.",
-      "The Digiplus Alliance Research to Market (R2M) Programme is inviting postgraduate students and academic staff across South-West Nigeria to explore the commercial potential of their research.",
+      "The Digiplus Alliance Research to Market (R2M 2.0) Programme is inviting postgraduate students and academic staff across South-West Nigeria to explore the commercial potential of their research.",
     ],
     flyer: { src: "/images/programmes/research-to-market.jpeg", width: 1199, height: 1312 },
     benefits: [
@@ -184,7 +215,6 @@ export const programmes: Programme[] = [
     ],
     closingLine: "Your research has potential. Let's take it to market!",
     applyUrl: "https://forms.gle/bRSMZx5okxTAjXPo6",
-    closesOn: "2027-01-04",
     whatsapp: WHATSAPP,
     email: "programs@8thgearpartners.com",
   },
@@ -198,9 +228,9 @@ export function programmePath(p: Programme): string {
   return `/landing/programmes/${p.slug}`;
 }
 
-/** True until the end of `closesOn` in Lagos time (WAT, UTC+1). */
-export function isOpen(p: Programme, now: Date = new Date()): boolean {
-  return now.getTime() <= new Date(`${p.closesOn}T23:59:59+01:00`).getTime();
+/** Programmes stay open unless `closed` is set in the data. */
+export function isOpen(p: Programme): boolean {
+  return !p.closed;
 }
 
 /** Nigerian local number (e.g. 0906...) to its international digits (234906...). */

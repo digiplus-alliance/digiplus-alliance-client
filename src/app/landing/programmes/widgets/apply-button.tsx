@@ -1,4 +1,5 @@
 import { getApplyCta, isOpen, type Programme } from "@/lib/programmes";
+import { cn } from "@/lib/utils";
 
 interface ApplyButtonProps {
   programme: Programme;
@@ -11,7 +12,7 @@ export default function ApplyButton({ programme, className = "" }: ApplyButtonPr
   if (!isOpen(programme)) {
     const closedLabel = /register/i.test(programme.applyLabel ?? "") ? "Registration closed" : "Applications closed";
     return (
-      <span aria-disabled="true" className={`${base} bg-[#E5E5E5] text-[#8A8787] cursor-not-allowed ${className}`}>
+      <span aria-disabled="true" className={cn(base, "bg-[#E5E5E5] text-[#8A8787] cursor-not-allowed", className)}>
         {closedLabel}
       </span>
     );
@@ -22,7 +23,7 @@ export default function ApplyButton({ programme, className = "" }: ApplyButtonPr
     <a
       href={cta.href}
       {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`${base} bg-[#D63A3A] hover:bg-[#bf2f2f] text-white ${className}`}
+      className={cn(base, "bg-[#D63A3A] hover:bg-[#bf2f2f] text-white", className)}
     >
       {cta.label}
     </a>

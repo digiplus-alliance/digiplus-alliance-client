@@ -9,9 +9,6 @@ import ApplyButton from "../widgets/apply-button";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Re-render hourly so the page switches to "closed" once `closesOn` passes.
-export const revalidate = 3600;
-
 export function generateStaticParams() {
   return programmes.map((p) => ({ slug: p.slug }));
 }
